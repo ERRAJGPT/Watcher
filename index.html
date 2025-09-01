@@ -1,434 +1,392 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #6d6d6d; -webkit-text-stroke: #6d6d6d}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #6b0001; -webkit-text-stroke: #6b0001}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #fb0007; -webkit-text-stroke: #fb0007}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #0000ff; -webkit-text-stroke: #0000ff}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; -webkit-text-stroke: #000000}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4d5055; -webkit-text-stroke: #4d5055}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #093c94; -webkit-text-stroke: #093c94}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; -webkit-text-stroke: #000000; min-height: 16.0px}
-    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #18702b; -webkit-text-stroke: #18702b}
-    span.s1 {font-kerning: none; background-color: #ecf1f7}
-    span.s2 {font-kerning: none; color: #fb0007; background-color: #ecf1f7; -webkit-text-stroke: 0px #fb0007}
-    span.s3 {font-kerning: none; color: #2a2a2a; background-color: #ecf1f7; -webkit-text-stroke: 0px #2a2a2a}
-    span.s4 {font-kerning: none; color: #000000; background-color: #ecf1f7; -webkit-text-stroke: 0px #000000}
-    span.s5 {font-kerning: none; color: #0000ff; background-color: #ecf1f7; -webkit-text-stroke: 0px #0000ff}
-    span.s6 {font-kerning: none; color: #6b0001; background-color: #ecf1f7; -webkit-text-stroke: 0px #6b0001}
-    span.s7 {font-kerning: none; color: #18702b; background-color: #ecf1f7; -webkit-text-stroke: 0px #18702b}
-    span.s8 {font-kerning: none; color: #093c94; background-color: #ecf1f7; -webkit-text-stroke: 0px #093c94}
-    span.s9 {font-kerning: none; color: #137646; background-color: #ecf1f7; -webkit-text-stroke: 0px #137646}
-    span.s10 {font-kerning: none; color: #6f0ec3; background-color: #ecf1f7; -webkit-text-stroke: 0px #6f0ec3}
-    span.s11 {font-kerning: none}
-    span.s12 {font-kerning: none; color: #0e6e6d; background-color: #ecf1f7; -webkit-text-stroke: 0px #0e6e6d}
-    span.s13 {font-kerning: none; color: #a4450b; background-color: #ecf1f7; -webkit-text-stroke: 0px #a4450b}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLA & Capacity Watcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 800px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .alert-card-leave {
+            transition: all 0.3s ease-in;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .highlight-card {
+            transition: all 0.3s ease-out;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.7);
+        }
+        .log-item {
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
 </head>
-<body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE</span><span class="s2"> html</span><span class="s1">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;</span><span class="s1">html</span><span class="s4"> </span><span class="s2">lang</span><span class="s3">=</span><span class="s5">"en"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">meta</span><span class="s4"> </span><span class="s1">charset</span><span class="s3">=</span><span class="s5">"UTF-8"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">meta</span><span class="s4"> </span><span class="s2">name</span><span class="s3">=</span><span class="s1">"viewport"</span><span class="s4"> </span><span class="s2">content</span><span class="s3">=</span><span class="s1">"width=device-width, initial-scale=1.0"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">title</span><span class="s3">&gt;</span><span class="s1">SLA &amp; Capacity Watcher</span><span class="s3">&lt;/</span><span class="s6">title</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">script</span><span class="s4"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://cdn.tailwindcss.com"</span><span class="s3">&gt;&lt;/</span><span class="s6">script</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">script</span><span class="s4"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="s3">&gt;&lt;/</span><span class="s6">script</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">link</span><span class="s4"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"</span><span class="s4"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"stylesheet"</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Chosen Palette: Proactive Blue --&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Application Structure Plan: The application is designed as a single-page dashboard for a Service Manager persona (Sarah). The structure prioritizes immediate situational awareness and quick actions. It is organized into four logical sections: 1) A high-level KPI summary for a quick health check. 2) An interactive, grid-based "Queue Status" section for at-a-glance comparison of all service queues. 3) A prominent "Action Center" where AI-driven recommendations are surfaced for immediate approval or rejection. 4) A "Historical Performance" section for deeper analysis and trend exploration. This structure allows the user to flow from a broad overview to specific details and actions seamlessly, which is more intuitive for operational management than following the linear structure of a text document. --&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Visualization &amp; Content Choices: Information from the PRD is mapped to interactive elements. Queue health (SLA, depth, wait time) is visualized using donut and bar charts (Chart.js) for quick comparison. Workload trends are shown with line charts (Chart.js). AI-driven recommendations are presented as actionable cards with buttons (HTML/JS) to simulate the 'Approve/Reject' workflow. Historical data exploration is enabled through a large, filterable line chart (Chart.js), allowing users to correlate data points like case volume and agent capacity over time. This approach turns static requirements into an interactive, data-driven experience. --&gt;</span></p>
-<p class="p6"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s6">body</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">font-family:</span><span class="s1"> </span><span class="s7">'Inter'</span><span class="s1">, </span><span class="s8">sans-serif</span><span class="s1">;</span></p>
-<p class="p3"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s1">background-color:</span><span class="s4"> </span><span class="s8">#f3f4f6</span><span class="s4">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s1">.chart-container</span><span class="s4"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">position:</span><span class="s1"> </span><span class="s8">relative</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">width:</span><span class="s1"> </span><span class="s9">100%</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">margin-left:</span><span class="s1"> </span><span class="s8">auto</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">margin-right:</span><span class="s1"> </span><span class="s8">auto</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">max-width:</span><span class="s1"> </span><span class="s9">800px</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s1">.card-shadow</span><span class="s4"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">box-shadow:</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">4px</span><span class="s1"> </span><span class="s9">6px</span><span class="s1"> </span><span class="s9">-1px</span><span class="s1"> </span><span class="s8">rgb(</span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> / </span><span class="s9">0.1</span><span class="s8">)</span><span class="s1">, </span><span class="s9">0</span><span class="s1"> </span><span class="s9">2px</span><span class="s1"> </span><span class="s9">4px</span><span class="s1"> </span><span class="s9">-2px</span><span class="s1"> </span><span class="s8">rgb(</span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> / </span><span class="s9">0.1</span><span class="s8">)</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s6">.fade-in</span><span class="s1"> {</span></p>
-<p class="p7"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s2">animation:</span><span class="s4"> </span><span class="s1">fadeIn</span><span class="s4"> </span><span class="s9">0.5s</span><span class="s4"> </span><span class="s1">ease-in-out</span><span class="s4">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">@keyframes</span><span class="s1"> </span><span class="s8">fadeIn</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">from</span><span class="s1"> { </span><span class="s2">opacity:</span><span class="s1"> </span><span class="s9">0</span><span class="s1">; </span><span class="s2">transform:</span><span class="s1"> </span><span class="s8">translateY(</span><span class="s9">10px</span><span class="s8">)</span><span class="s1">; }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">to</span><span class="s1"> { </span><span class="s2">opacity:</span><span class="s1"> </span><span class="s9">1</span><span class="s1">; </span><span class="s2">transform:</span><span class="s1"> </span><span class="s8">translateY(</span><span class="s9">0</span><span class="s8">)</span><span class="s1">; }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s1">.alert-card-leave</span><span class="s4"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transition:</span><span class="s1"> </span><span class="s8">all</span><span class="s1"> </span><span class="s9">0.3s</span><span class="s1"> </span><span class="s8">ease-in</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">opacity:</span><span class="s1"> </span><span class="s9">0</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transform:</span><span class="s1"> </span><span class="s8">scale(</span><span class="s9">0.95</span><span class="s8">)</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s1">.highlight-card</span><span class="s4"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transition:</span><span class="s1"> </span><span class="s8">all</span><span class="s1"> </span><span class="s9">0.3s</span><span class="s1"> </span><span class="s8">ease-out</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">box-shadow:</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">0</span><span class="s1"> </span><span class="s9">3px</span><span class="s1"> </span><span class="s8">rgba(</span><span class="s9">59</span><span class="s1">, </span><span class="s9">130</span><span class="s1">, </span><span class="s9">246</span><span class="s1">, </span><span class="s9">0.7</span><span class="s8">)</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s6">.log-item</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">animation:</span><span class="s1"> </span><span class="s8">slideIn</span><span class="s1"> </span><span class="s9">0.4s</span><span class="s1"> </span><span class="s8">ease-out</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">@keyframes</span><span class="s1"> </span><span class="s8">slideIn</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">from</span><span class="s1"> { </span><span class="s2">opacity:</span><span class="s1"> </span><span class="s9">0</span><span class="s1">; </span><span class="s2">transform:</span><span class="s1"> </span><span class="s8">translateX(</span><span class="s9">-20px</span><span class="s8">)</span><span class="s1">; }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">to</span><span class="s1"> { </span><span class="s2">opacity:</span><span class="s1"> </span><span class="s9">1</span><span class="s1">; </span><span class="s2">transform:</span><span class="s1"> </span><span class="s8">translateX(</span><span class="s9">0</span><span class="s8">)</span><span class="s1">; }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s3">&lt;</span><span class="s6">body</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-800"</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"app"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">header</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"mb-8"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">h1</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-3xl font-bold text-gray-900"</span><span class="s3">&gt;</span><span class="s1">SLA &amp; Capacity Watcher</span><span class="s3">&lt;/</span><span class="s6">h1</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"text-gray-600 mt-1"</span><span class="s3">&gt;</span><span class="s1">Proactive insights for service excellence. Last updated: </span><span class="s3">&lt;</span><span class="s6">span</span><span class="s1"> </span><span class="s2">id</span><span class="s3">=</span><span class="s5">"lastUpdated"</span><span class="s3">&gt;&lt;/</span><span class="s6">span</span><span class="s3">&gt;&lt;/</span><span class="s6">p</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s6">header</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s6">main</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"space-y-8"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"kpi-summary"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"action-center"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">h2</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-2xl font-semibold mb-4 text-gray-900"</span><span class="s3">&gt;</span><span class="s4">Action Center</span><span class="s3">&lt;/</span><span class="s6">h2</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"recommendations"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"space-y-4"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid grid-cols-1 lg:grid-cols-3 gap-8"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"queue-status"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"lg:col-span-2"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">h2</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-2xl font-semibold mb-4 text-gray-900"</span><span class="s3">&gt;</span><span class="s4">Live Queue Status</span><span class="s3">&lt;/</span><span class="s6">h2</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"queue-grid"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid grid-cols-1 md:grid-cols-2 gap-6"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"event-log"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"lg:col-span-1"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">h2</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-2xl font-semibold mb-4 text-gray-900"</span><span class="s3">&gt;</span><span class="s4">Event Log</span><span class="s3">&lt;/</span><span class="s6">h2</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white p-4 rounded-lg card-shadow h-[30rem] overflow-y-auto"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"event-log-container"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"space-y-3"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">h2</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-2xl font-semibold mb-4 text-gray-900"</span><span class="s3">&gt;</span><span class="s4">Historical Performance</span><span class="s3">&lt;/</span><span class="s6">h2</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white p-6 rounded-lg card-shadow"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"flex flex-wrap gap-4 mb-4 items-center"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">label</span><span class="s1"> </span><span class="s2">for</span><span class="s3">=</span><span class="s5">"timeRange"</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s5">"font-medium"</span><span class="s3">&gt;</span><span class="s1">Time Range:</span><span class="s3">&lt;/</span><span class="s6">label</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">select</span><span class="s4"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"timeRange"</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"p-2 border rounded-md bg-gray-50"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                            </span></span><span class="s3">&lt;</span><span class="s6">option</span><span class="s1"> </span><span class="s2">value</span><span class="s3">=</span><span class="s5">"24"</span><span class="s3">&gt;</span><span class="s1">Last 24 Hours</span><span class="s3">&lt;/</span><span class="s6">option</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                            </span></span><span class="s3">&lt;</span><span class="s6">option</span><span class="s1"> </span><span class="s2">value</span><span class="s3">=</span><span class="s5">"168"</span><span class="s3">&gt;</span><span class="s1">Last 7 Days</span><span class="s3">&lt;/</span><span class="s6">option</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;/</span><span class="s6">select</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s6">div</span><span class="s4"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"chart-container h-96"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s3">&lt;</span><span class="s6">canvas</span><span class="s1"> </span><span class="s2">id</span><span class="s3">=</span><span class="s5">"historicalChart"</span><span class="s3">&gt;&lt;/</span><span class="s6">canvas</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s6">section</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s6">main</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s6">div</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">const</span><span class="s1"> </span><span class="s12">AppState</span><span class="s1"> = {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>simulationTime: </span><span class="s13">0</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>queues: [</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ id: </span><span class="s7">'q1'</span><span class="s1">, name: </span><span class="s7">'Billing Inquiries'</span><span class="s1">, slaTarget: </span><span class="s13">95</span><span class="s1">, skills: [</span><span class="s7">'Billing'</span><span class="s1">], agents: </span><span class="s13">10</span><span class="s1">, capacity: </span><span class="s13">100</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ id: </span><span class="s7">'q2'</span><span class="s1">, name: </span><span class="s7">'Technical Support'</span><span class="s1">, slaTarget: </span><span class="s13">90</span><span class="s1">, skills: [</span><span class="s7">'Tech'</span><span class="s1">], agents: </span><span class="s13">15</span><span class="s1">, capacity: </span><span class="s13">150</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ id: </span><span class="s7">'q3'</span><span class="s1">, name: </span><span class="s7">'General Inquiries'</span><span class="s1">, slaTarget: </span><span class="s13">95</span><span class="s1">, skills: [</span><span class="s7">'General'</span><span class="s1">], agents: </span><span class="s13">20</span><span class="s1">, capacity: </span><span class="s13">200</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ id: </span><span class="s7">'q4'</span><span class="s1">, name: </span><span class="s7">'High-Priority Escalations'</span><span class="s1">, slaTarget: </span><span class="s13">98</span><span class="s1">, skills: [</span><span class="s7">'Tech'</span><span class="s1">, </span><span class="s7">'Billing'</span><span class="s1">], agents: </span><span class="s13">5</span><span class="s1">, capacity: </span><span class="s13">40</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>liveData: {},</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>recommendations: [],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>eventLog: [],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>charts: {}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> addLogEntry(message, type = </span><span class="s7">'info'</span><span class="s1">) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> icon = { info: </span><span class="s7">'ℹ️'</span><span class="s1">, warning: </span><span class="s7">'⚠️'</span><span class="s1">, success: </span><span class="s7">'✅'</span><span class="s1"> }[type];</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.eventLog.unshift({ message, type, icon, time: </span><span class="s10">new</span><span class="s1"> </span><span class="s12">Date</span><span class="s1">().toLocaleTimeString() });</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (</span><span class="s12">AppState</span><span class="s1">.eventLog.length &gt; </span><span class="s13">50</span><span class="s1">) </span><span class="s12">AppState</span><span class="s1">.eventLog.pop();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> generateLiveData() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.simulationTime++;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> spikeFactor = </span><span class="s12">Math</span><span class="s1">.max(</span><span class="s13">0</span><span class="s1">, </span><span class="s12">AppState</span><span class="s1">.simulationTime - </span><span class="s13">2</span><span class="s1">);</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.queues.forEach(q =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">const</span><span class="s1"> isSpikeQueue = q.name.includes(</span><span class="s7">'Technical Support'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">let</span><span class="s1"> baseQueueDepth = isSpikeQueue ? </span><span class="s13">60</span><span class="s1"> : </span><span class="s13">25</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">let</span><span class="s1"> baseWaitTime = isSpikeQueue ? </span><span class="s13">12</span><span class="s1"> : </span><span class="s13">3</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">let</span><span class="s1"> slaHealth = isSpikeQueue ? </span><span class="s13">88</span><span class="s1"> : </span><span class="s13">97</span><span class="s1">;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">if</span><span class="s1"> (isSpikeQueue &amp;&amp; spikeFactor &gt; </span><span class="s13">0</span><span class="s1">) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>baseQueueDepth += spikeFactor * </span><span class="s13">15</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>baseWaitTime += spikeFactor * </span><span class="s13">4</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>slaHealth -= spikeFactor * </span><span class="s13">3</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">if</span><span class="s1"> (</span><span class="s12">AppState</span><span class="s1">.simulationTime % </span><span class="s13">2</span><span class="s1"> === </span><span class="s13">0</span><span class="s1">) {</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">                        </span>addLogEntry(</span><span class="s1">`Anomaly detected: 'Technical Support' queue depth rising rapidly.`</span><span class="s4">, </span><span class="s1">'warning'</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s12">AppState</span><span class="s1">.liveData[q.id] = {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>queueDepth: </span><span class="s12">Math</span><span class="s1">.floor(baseQueueDepth + </span><span class="s12">Math</span><span class="s1">.random() * </span><span class="s13">10</span><span class="s1"> - </span><span class="s13">5</span><span class="s1">),</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>avgWaitTime: </span><span class="s12">Math</span><span class="s1">.floor(baseWaitTime + </span><span class="s12">Math</span><span class="s1">.random() * </span><span class="s13">2</span><span class="s1"> - </span><span class="s13">1</span><span class="s1">),</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>slaHealth: </span><span class="s12">Math</span><span class="s1">.max(</span><span class="s13">70</span><span class="s1">, </span><span class="s12">Math</span><span class="s1">.min(</span><span class="s13">99</span><span class="s1">, slaHealth + </span><span class="s12">Math</span><span class="s1">.random() * </span><span class="s13">2</span><span class="s1"> - </span><span class="s13">1</span><span class="s1">)),</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>historicalVolume: </span><span class="s12">Array</span><span class="s1">.</span><span class="s10">from</span><span class="s1">({length: </span><span class="s13">168</span><span class="s1">}, (_, i) =&gt; </span><span class="s12">Math</span><span class="s1">.floor((q.capacity * </span><span class="s13">0.7</span><span class="s1">) + (</span><span class="s12">Math</span><span class="s1">.sin(i/</span><span class="s13">12</span><span class="s1">) * </span><span class="s13">20</span><span class="s1">) + (</span><span class="s12">Math</span><span class="s1">.random()*</span><span class="s13">15</span><span class="s1">) ))</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>};</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (spikeFactor === </span><span class="s13">2</span><span class="s1"> &amp;&amp; !</span><span class="s12">AppState</span><span class="s1">.recommendations.some(r =&gt; r.id === </span><span class="s7">'rec1'</span><span class="s1">)) {</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">                </span>addLogEntry(</span><span class="s1">`Generated new recommendation for 'Technical Support' spike.`</span><span class="s4">, </span><span class="s1">'info'</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s12">AppState</span><span class="s1">.recommendations.push({<span class="Apple-converted-space"> </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>id: </span><span class="s7">'rec1'</span><span class="s1">,</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">                    </span>title: </span><span class="s1">"Predicted Workload Spike in 'Technical Support'"</span><span class="s4">,</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">                    </span>description: </span><span class="s1">"A workload spike is predicted in the 'Technical Support' queue in 1 hour due to a minor service outage. To maintain our 90% SLA target, I recommend reassigning 4 agents from 'General Inquiries' to 'Technical Support' for the next 3 hours."</span><span class="s4">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>actions: [{ </span><span class="s10">from</span><span class="s1">: </span><span class="s7">'q3'</span><span class="s1">, to: </span><span class="s7">'q2'</span><span class="s1">, agents: </span><span class="s13">4</span><span class="s1"> }]</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> getSLAStatus(health, target) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (health &gt;= target) </span><span class="s10">return</span><span class="s1"> { color: </span><span class="s7">'green'</span><span class="s1">, text: </span><span class="s7">'Healthy'</span><span class="s1"> };</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (health &gt;= target - </span><span class="s13">5</span><span class="s1">) </span><span class="s10">return</span><span class="s1"> { color: </span><span class="s7">'yellow'</span><span class="s1">, text: </span><span class="s7">'At Risk'</span><span class="s1"> };</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">return</span><span class="s1"> { color: </span><span class="s7">'red'</span><span class="s1">, text: </span><span class="s7">'Breached'</span><span class="s1"> };</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderKpiSummary() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> container = document.getElementById(</span><span class="s7">'kpi-summary'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> totalCases = </span><span class="s12">Object</span><span class="s1">.values(</span><span class="s12">AppState</span><span class="s1">.liveData).reduce((sum, data) =&gt; sum + data.queueDepth, </span><span class="s13">0</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> totalCapacity = </span><span class="s12">AppState</span><span class="s1">.queues.reduce((sum, q) =&gt; sum + q.capacity, </span><span class="s13">0</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> utilization = totalCapacity &gt; </span><span class="s13">0</span><span class="s1"> ? ((totalCases / totalCapacity) * </span><span class="s13">100</span><span class="s1">).toFixed(</span><span class="s13">1</span><span class="s1">) : </span><span class="s13">0</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> atRiskQueues = </span><span class="s12">AppState</span><span class="s1">.queues.filter(q =&gt; </span><span class="s12">AppState</span><span class="s1">.liveData[q.id].slaHealth &lt; q.slaTarget).length;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> kpis = [</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ label: </span><span class="s7">'Overall SLA Status'</span><span class="s1">, value: atRiskQueues &gt; </span><span class="s13">0</span><span class="s1"> ? </span><span class="s7">'Risk Detected'</span><span class="s1"> : </span><span class="s7">'All Green'</span><span class="s1">, color: atRiskQueues &gt; </span><span class="s13">0</span><span class="s1"> ? </span><span class="s7">'text-yellow-600'</span><span class="s1"> : </span><span class="s7">'text-green-600'</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ label: </span><span class="s7">'Total Open Cases'</span><span class="s1">, value: totalCases, color: </span><span class="s7">'text-blue-600'</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ label: </span><span class="s7">'Capacity Utilization'</span><span class="s1">, value: </span><span class="s7">`</span><span class="s1">${utilization}</span><span class="s7">%`</span><span class="s1">, color: utilization &gt; </span><span class="s13">85</span><span class="s1"> ? </span><span class="s7">'text-red-600'</span><span class="s1"> : </span><span class="s7">'text-green-600'</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>{ label: </span><span class="s7">'Active Alerts'</span><span class="s1">, value: </span><span class="s12">AppState</span><span class="s1">.recommendations.length, color: </span><span class="s12">AppState</span><span class="s1">.recommendations.length &gt; </span><span class="s13">0</span><span class="s1"> ? </span><span class="s7">'text-red-600'</span><span class="s1"> : </span><span class="s7">'text-gray-800'</span><span class="s1"> }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>];</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>container.innerHTML = kpis.map(kpi =&gt; </span><span class="s7">`</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg card-shadow fade-in"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm font-medium text-gray-500"&gt;</span><span class="s4">${kpi.label}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="text-3xl font-semibold </span><span class="s4">${kpi.color}</span><span class="s1">"&gt;</span><span class="s4">${kpi.value}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">            </span>`</span><span class="s4">).join(</span><span class="s1">''</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderRecommendations() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> container = document.getElementById(</span><span class="s7">'recommendations'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (</span><span class="s12">AppState</span><span class="s1">.recommendations.length === </span><span class="s13">0</span><span class="s1">) {</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">                </span>container.innerHTML = </span><span class="s1">`&lt;div class="bg-white p-6 rounded-lg card-shadow text-center text-gray-500"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p class="font-medium"&gt;No active recommendations. All systems are operating within expected parameters.&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;`</span><span class="s4">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">return</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>container.innerHTML = </span><span class="s12">AppState</span><span class="s1">.recommendations.map(rec =&gt; </span><span class="s7">`</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="rec-card-</span><span class="s4">${rec.id}</span><span class="s1">" class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg card-shadow flex flex-col md:flex-row items-start md:items-center gap-4 fade-in"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-shrink-0 text-3xl"&gt;💡&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-grow"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-lg"&gt;</span><span class="s4">${rec.title}</span><span class="s1">&lt;/h3&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-700 mt-1"&gt;</span><span class="s4">${rec.description}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex gap-2 self-start md:self-center flex-shrink-0"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="handleRecommendation('</span><span class="s4">${rec.id}</span><span class="s1">', true)" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors"&gt;Approve&lt;/button&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;button onclick="handleRecommendation('</span><span class="s4">${rec.id}</span><span class="s1">', false)" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg transition-colors"&gt;Reject&lt;/button&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">            </span>`</span><span class="s4">).join(</span><span class="s1">''</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> handleRecommendation(recId, approved) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> rec = </span><span class="s12">AppState</span><span class="s1">.recommendations.find(r =&gt; r.id === recId);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> card = document.getElementById(</span><span class="s7">`rec-card-</span><span class="s1">${recId}</span><span class="s7">`</span><span class="s1">);</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (approved &amp;&amp; rec) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>addLogEntry(</span><span class="s7">`Manager approved action: </span><span class="s1">${rec.title}</span><span class="s7">`</span><span class="s1">, </span><span class="s7">'success'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>rec.actions.forEach(action =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">const</span><span class="s1"> fromQueue = </span><span class="s12">AppState</span><span class="s1">.queues.find(q =&gt; q.id === action.</span><span class="s10">from</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">const</span><span class="s1"> toQueue = </span><span class="s12">AppState</span><span class="s1">.queues.find(q =&gt; q.id === action.to);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">if</span><span class="s1"> (fromQueue &amp;&amp; toQueue) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>fromQueue.agents -= action.agents;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>toQueue.agents += action.agents;</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">                        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>document.querySelectorAll(</span><span class="s7">`#queue-card-</span><span class="s1">${fromQueue.id}</span><span class="s7">, #queue-card-</span><span class="s1">${toQueue.id}</span><span class="s7">`</span><span class="s1">).forEach(el =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                            </span>el.classList.add(</span><span class="s7">'highlight-card'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                            </span>setTimeout(() =&gt; el.classList.remove(</span><span class="s7">'highlight-card'</span><span class="s1">), </span><span class="s13">2000</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>});</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>} </span><span class="s10">else</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                 </span>addLogEntry(</span><span class="s7">`Manager rejected action: </span><span class="s1">${rec.title}</span><span class="s7">`</span><span class="s1">, </span><span class="s7">'info'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.recommendations = </span><span class="s12">AppState</span><span class="s1">.recommendations.filter(r =&gt; r.id !== recId);</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (card) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>card.classList.add(</span><span class="s7">'alert-card-leave'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; renderAll(), </span><span class="s13">300</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>} </span><span class="s10">else</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                 </span>renderAll();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderEventLog() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> container = document.getElementById(</span><span class="s7">'event-log-container'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>container.innerHTML = </span><span class="s12">AppState</span><span class="s1">.eventLog.map(log =&gt; </span><span class="s7">`</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="log-item flex items-start gap-3 text-sm"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span class="mt-1"&gt;</span><span class="s4">${log.icon}</span><span class="s1">&lt;/span&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-grow"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-800"&gt;</span><span class="s4">${log.message}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400"&gt;</span><span class="s4">${log.time}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">            </span>`</span><span class="s4">).join(</span><span class="s1">''</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderQueueGrid() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> container = document.getElementById(</span><span class="s7">'queue-grid'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>container.innerHTML = </span><span class="s12">AppState</span><span class="s1">.queues.map(q =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">const</span><span class="s1"> data = </span><span class="s12">AppState</span><span class="s1">.liveData[q.id];</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">const</span><span class="s1"> status = getSLAStatus(data.slaHealth, q.slaTarget);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">const</span><span class="s1"> waitTimeColor = data.avgWaitTime &gt; </span><span class="s13">10</span><span class="s1"> ? </span><span class="s7">'text-red-500'</span><span class="s1"> : </span><span class="s7">'text-gray-700'</span><span class="s1">;</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">return</span><span class="s1"> </span><span class="s7">`</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="queue-card-</span><span class="s4">${q.id}</span><span class="s1">" class="bg-white p-6 rounded-lg card-shadow fade-in space-y-4"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-start"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-lg font-semibold"&gt;</span><span class="s4">${q.name}</span><span class="s1">&lt;/h3&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span class="px-3 py-1 text-sm font-medium rounded-full bg-</span><span class="s4">${status.color}</span><span class="s1">-100 text-</span><span class="s4">${status.color}</span><span class="s1">-800"&gt;</span><span class="s4">${status.text}</span><span class="s1">&lt;/span&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 gap-4 text-center"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="chart-container h-24 w-24 mx-auto"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;canvas id="chart-donut-</span><span class="s4">${q.id}</span><span class="s1">"&gt;&lt;/canvas&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                           </span>&lt;p class="text-sm text-gray-500"&gt;Queue Depth&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                           </span>&lt;p class="text-3xl font-semibold"&gt;</span><span class="s4">${data.queueDepth}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                           </span>&lt;p class="text-sm text-gray-500 mt-2"&gt;Avg Wait (min)&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                           </span>&lt;p class="text-xl font-semibold </span><span class="s4">${waitTimeColor}</span><span class="s1">"&gt;</span><span class="s4">${data.avgWaitTime}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-500"&gt;Available Agents&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-gray-200 rounded-full h-2.5 mt-1"&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div class="bg-blue-600 h-2.5 rounded-full" style="width: </span><span class="s4">${ (q.agents / </span><span class="s13">25</span><span class="s4">) * </span><span class="s13">100</span><span class="s4">}</span><span class="s1">%"&gt;&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-right text-sm font-medium"&gt;</span><span class="s4">${q.agents}</span><span class="s1"> agents&lt;/p&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p9"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;`</span><span class="s4">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}).join(</span><span class="s7">''</span><span class="s1">);</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.queues.forEach(q =&gt; createDonutChart(q));</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> createDonutChart(queue) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> data = </span><span class="s12">AppState</span><span class="s1">.liveData[queue.id];</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> ctx = document.getElementById(</span><span class="s7">`chart-donut-</span><span class="s1">${queue.id}</span><span class="s7">`</span><span class="s1">).getContext(</span><span class="s7">'2d'</span><span class="s1">);</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (</span><span class="s12">AppState</span><span class="s1">.charts[</span><span class="s7">`donut-</span><span class="s1">${queue.id}</span><span class="s7">`</span><span class="s1">]) </span><span class="s12">AppState</span><span class="s1">.charts[</span><span class="s7">`donut-</span><span class="s1">${queue.id}</span><span class="s7">`</span><span class="s1">].destroy();</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.charts[</span><span class="s7">`donut-</span><span class="s1">${queue.id}</span><span class="s7">`</span><span class="s1">] = </span><span class="s10">new</span><span class="s1"> </span><span class="s12">Chart</span><span class="s1">(ctx, {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>type: </span><span class="s7">'doughnut'</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>data: {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>labels: [</span><span class="s7">'SLA Met'</span><span class="s1">, </span><span class="s7">'SLA At Risk'</span><span class="s1">],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>datasets: [{</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>data: [data.slaHealth, </span><span class="s13">100</span><span class="s1"> - data.slaHealth],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>backgroundColor: [</span><span class="s7">'#16a34a'</span><span class="s1">, </span><span class="s7">'#e5e7eb'</span><span class="s1">],</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>borderColor: </span><span class="s7">'#ffffff'</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>borderWidth: </span><span class="s13">2</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>}]</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>options: {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>responsive: </span><span class="s10">true</span><span class="s1">, maintainAspectRatio: </span><span class="s10">false</span><span class="s1">, cutout: </span><span class="s7">'70%'</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>plugins: { legend: { display: </span><span class="s10">false</span><span class="s1"> }, tooltip: { enabled: </span><span class="s10">false</span><span class="s1"> } },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>animation: { duration: </span><span class="s13">500</span><span class="s1"> }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderHistoricalChart(totalHours = </span><span class="s13">24</span><span class="s1">) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> ctx = document.getElementById(</span><span class="s7">'historicalChart'</span><span class="s1">).getContext(</span><span class="s7">'2d'</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> isDays = totalHours &gt; </span><span class="s13">24</span><span class="s1">;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> labels = isDays</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>? </span><span class="s12">Array</span><span class="s1">.</span><span class="s10">from</span><span class="s1">({length: </span><span class="s13">7</span><span class="s1">}, (_, i) =&gt; </span><span class="s7">`Day </span><span class="s1">${i + </span><span class="s13">1</span><span class="s1">}</span><span class="s7">`</span><span class="s1">)</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>: </span><span class="s12">Array</span><span class="s1">.</span><span class="s10">from</span><span class="s1">({length: </span><span class="s13">24</span><span class="s1">}, (_, i) =&gt; </span><span class="s7">`</span><span class="s1">${i}</span><span class="s7">:00`</span><span class="s1">);</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> fullHistoricalData = </span><span class="s12">AppState</span><span class="s1">.queues.map(q =&gt; </span><span class="s12">AppState</span><span class="s1">.liveData[q.id].historicalVolume)</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>.reduce((acc, vol) =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>vol.forEach((v, i) =&gt; acc[i] = (acc[i] || </span><span class="s13">0</span><span class="s1">) + v);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">return</span><span class="s1"> acc;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>}, []);</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">let</span><span class="s1"> displayData;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (isDays) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>displayData = [];</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s10">for</span><span class="s1"> (</span><span class="s10">let</span><span class="s1"> i = </span><span class="s13">0</span><span class="s1">; i &lt; </span><span class="s13">7</span><span class="s1">; i++) {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s10">const</span><span class="s1"> daySlice = fullHistoricalData.slice(i * </span><span class="s13">24</span><span class="s1">, (i + </span><span class="s13">1</span><span class="s1">) * </span><span class="s13">24</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>displayData.push(daySlice.reduce((sum, val) =&gt; sum + val, </span><span class="s13">0</span><span class="s1">) / </span><span class="s13">24</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>} </span><span class="s10">else</span><span class="s1"> {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>displayData = fullHistoricalData.slice(-</span><span class="s13">24</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> capacityValue = </span><span class="s12">AppState</span><span class="s1">.queues.reduce((sum, q) =&gt; sum + q.capacity, </span><span class="s13">0</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">const</span><span class="s1"> capacityData = isDays ? </span><span class="s12">Array</span><span class="s1">(</span><span class="s13">7</span><span class="s1">).fill(capacityValue * </span><span class="s13">24</span><span class="s1">) : </span><span class="s12">Array</span><span class="s1">(</span><span class="s13">24</span><span class="s1">).fill(capacityValue);</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s10">if</span><span class="s1"> (</span><span class="s12">AppState</span><span class="s1">.charts.historical) </span><span class="s12">AppState</span><span class="s1">.charts.historical.destroy();</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">AppState</span><span class="s1">.charts.historical = </span><span class="s10">new</span><span class="s1"> </span><span class="s12">Chart</span><span class="s1">(ctx, {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>type: </span><span class="s7">'line'</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>data: {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>labels,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>datasets: [</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>{ label: </span><span class="s7">'Total Case Volume'</span><span class="s1">, data: displayData, borderColor: </span><span class="s7">'#2563eb'</span><span class="s1">, backgroundColor: </span><span class="s7">'rgba(37, 99, 235, 0.1)'</span><span class="s1">, fill: </span><span class="s10">true</span><span class="s1">, tension: </span><span class="s13">0.3</span><span class="s1"> },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                        </span>{ label: </span><span class="s7">'Total Agent Capacity'</span><span class="s1">, data: capacityData.map(v =&gt; isDays ? v/</span><span class="s13">24</span><span class="s1">: v), borderColor: </span><span class="s7">'#4b5563'</span><span class="s1">, borderDash: [</span><span class="s13">5</span><span class="s1">, </span><span class="s13">5</span><span class="s1">], fill: </span><span class="s10">false</span><span class="s1"> }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>]</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>options: {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>responsive: </span><span class="s10">true</span><span class="s1">, maintainAspectRatio: </span><span class="s10">false</span><span class="s1">,</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>scales: { y: { beginAtZero: </span><span class="s10">true</span><span class="s1">, title: { display: </span><span class="s10">true</span><span class="s1">, text: isDays ? </span><span class="s7">'Avg Cases/Day'</span><span class="s1"> : </span><span class="s7">'Cases/Hour'</span><span class="s1"> } }, x: { title: { display: </span><span class="s10">true</span><span class="s1">, text: </span><span class="s7">'Time'</span><span class="s1"> } } },</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                    </span>plugins: { legend: { position: </span><span class="s7">'top'</span><span class="s1"> } }</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s10">function</span><span class="s1"> renderAll() {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById(</span><span class="s7">'lastUpdated'</span><span class="s1">).textContent = </span><span class="s10">new</span><span class="s1"> </span><span class="s12">Date</span><span class="s1">().toLocaleTimeString();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderKpiSummary();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderRecommendations();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderQueueGrid();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderEventLog();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderHistoricalChart(document.getElementById(</span><span class="s7">'timeRange'</span><span class="s1">).value);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById(</span><span class="s7">'timeRange'</span><span class="s1">).addEventListener(</span><span class="s7">'change'</span><span class="s1">, (e) =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderHistoricalChart(e.target.value);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener(</span><span class="s7">'DOMContentLoaded'</span><span class="s1">, () =&gt; {</span></p>
-<p class="p9"><span class="s4"><span class="Apple-converted-space">            </span>addLogEntry(</span><span class="s1">'Watcher Agent Initialized. Monitoring live data streams.'</span><span class="s4">, </span><span class="s1">'info'</span><span class="s4">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>generateLiveData();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>renderAll();</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>setInterval(() =&gt; {</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>generateLiveData();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">                </span>renderAll();</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">            </span>}, </span><span class="s13">5000</span><span class="s1">);</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/</span><span class="s1">body</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;/</span><span class="s1">html</span><span class="s3">&gt;</span></p>
-<p class="p8"><span class="s11"></span><br></p>
-<p class="p8"><span class="s11"></span><br></p>
+<body class="text-gray-800">
+
+    <div id="app" class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">SLA & Capacity Watcher</h1>
+            <p class="text-gray-600 mt-1">Proactive insights for service excellence. Last updated: <span id="lastUpdated"></span></p>
+        </header>
+
+        <main class="space-y-8">
+            <section id="kpi-summary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            </section>
+            
+            <section id="action-center">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-900">Action Center</h2>
+                <div id="recommendations" class="space-y-4">
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <section id="queue-status" class="lg:col-span-2">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-900">Live Queue Status</h2>
+                    <div id="queue-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    </div>
+                </section>
+
+                <section id="event-log" class="lg:col-span-1">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-900">Event Log</h2>
+                    <div class="bg-white p-4 rounded-lg card-shadow h-[30rem] overflow-y-auto">
+                        <div id="event-log-container" class="space-y-3">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-900">Historical Performance</h2>
+                <div class="bg-white p-6 rounded-lg card-shadow">
+                    <div class="flex flex-wrap gap-4 mb-4 items-center">
+                        <label for="timeRange" class="font-medium">Time Range:</label>
+                        <select id="timeRange" class="p-2 border rounded-md bg-gray-50">
+                            <option value="24">Last 24 Hours</option>
+                            <option value="168">Last 7 Days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container h-96">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const AppState = {
+            simulationTime: 0,
+            queues: [
+                { id: 'q1', name: 'Billing Inquiries', slaTarget: 95, skills: ['Billing'], agents: 10, capacity: 100 },
+                { id: 'q2', name: 'Technical Support', slaTarget: 90, skills: ['Tech'], agents: 15, capacity: 150 },
+                { id: 'q3', name: 'General Inquiries', slaTarget: 95, skills: ['General'], agents: 20, capacity: 200 },
+                { id: 'q4', name: 'High-Priority Escalations', slaTarget: 98, skills: ['Tech', 'Billing'], agents: 5, capacity: 40 },
+            ],
+            liveData: {},
+            recommendations: [],
+            eventLog: [],
+            charts: {}
+        };
+
+        function addLogEntry(message, type = 'info') {
+            const icon = { info: 'ℹ️', warning: '⚠️', success: '✅' }[type];
+            AppState.eventLog.unshift({ message, type, icon, time: new Date().toLocaleTimeString() });
+            if (AppState.eventLog.length > 50) AppState.eventLog.pop();
+        }
+
+        function generateLiveData() {
+            AppState.simulationTime++;
+            const spikeFactor = Math.max(0, AppState.simulationTime - 2);
+
+            AppState.queues.forEach(q => {
+                const isSpikeQueue = q.name.includes('Technical Support');
+                let baseQueueDepth = isSpikeQueue ? 60 : 25;
+                let baseWaitTime = isSpikeQueue ? 12 : 3;
+                let slaHealth = isSpikeQueue ? 88 : 97;
+
+                if (isSpikeQueue && spikeFactor > 0) {
+                    baseQueueDepth += spikeFactor * 15;
+                    baseWaitTime += spikeFactor * 4;
+                    slaHealth -= spikeFactor * 3;
+                    if (AppState.simulationTime % 2 === 0) {
+                        addLogEntry(`Anomaly detected: 'Technical Support' queue depth rising rapidly.`, 'warning');
+                    }
+                }
+                
+                AppState.liveData[q.id] = {
+                    queueDepth: Math.floor(baseQueueDepth + Math.random() * 10 - 5),
+                    avgWaitTime: Math.floor(baseWaitTime + Math.random() * 2 - 1),
+                    slaHealth: Math.max(70, Math.min(99, slaHealth + Math.random() * 2 - 1)),
+                    historicalVolume: Array.from({length: 168}, (_, i) => Math.floor((q.capacity * 0.7) + (Math.sin(i/12) * 20) + (Math.random()*15) ))
+                };
+            });
+
+            if (spikeFactor === 2 && !AppState.recommendations.some(r => r.id === 'rec1')) {
+                addLogEntry(`Generated new recommendation for 'Technical Support' spike.`, 'info');
+                AppState.recommendations.push({ 
+                    id: 'rec1',
+                    title: "Predicted Workload Spike in 'Technical Support'",
+                    description: "A workload spike is predicted in the 'Technical Support' queue in 1 hour due to a minor service outage. To maintain our 90% SLA target, I recommend reassigning 4 agents from 'General Inquiries' to 'Technical Support' for the next 3 hours.",
+                    actions: [{ from: 'q3', to: 'q2', agents: 4 }]
+                });
+            }
+        }
+        
+        function getSLAStatus(health, target) {
+            if (health >= target) return { color: 'green', text: 'Healthy' };
+            if (health >= target - 5) return { color: 'yellow', text: 'At Risk' };
+            return { color: 'red', text: 'Breached' };
+        }
+
+        function renderKpiSummary() {
+            const container = document.getElementById('kpi-summary');
+            const totalCases = Object.values(AppState.liveData).reduce((sum, data) => sum + data.queueDepth, 0);
+            const totalCapacity = AppState.queues.reduce((sum, q) => sum + q.capacity, 0);
+            const utilization = totalCapacity > 0 ? ((totalCases / totalCapacity) * 100).toFixed(1) : 0;
+            const atRiskQueues = AppState.queues.filter(q => AppState.liveData[q.id].slaHealth < q.slaTarget).length;
+
+            const kpis = [
+                { label: 'Overall SLA Status', value: atRiskQueues > 0 ? 'Risk Detected' : 'All Green', color: atRiskQueues > 0 ? 'text-yellow-600' : 'text-green-600' },
+                { label: 'Total Open Cases', value: totalCases, color: 'text-blue-600' },
+                { label: 'Capacity Utilization', value: `${utilization}%`, color: utilization > 85 ? 'text-red-600' : 'text-green-600' },
+                { label: 'Active Alerts', value: AppState.recommendations.length, color: AppState.recommendations.length > 0 ? 'text-red-600' : 'text-gray-800' }
+            ];
+
+            container.innerHTML = kpis.map(kpi => `
+                <div class="bg-white p-6 rounded-lg card-shadow fade-in">
+                    <p class="text-sm font-medium text-gray-500">${kpi.label}</p>
+                    <p class="text-3xl font-semibold ${kpi.color}">${kpi.value}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderRecommendations() {
+            const container = document.getElementById('recommendations');
+            if (AppState.recommendations.length === 0) {
+                container.innerHTML = `<div class="bg-white p-6 rounded-lg card-shadow text-center text-gray-500">
+                    <p class="font-medium">No active recommendations. All systems are operating within expected parameters.</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = AppState.recommendations.map(rec => `
+                <div id="rec-card-${rec.id}" class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg card-shadow flex flex-col md:flex-row items-start md:items-center gap-4 fade-in">
+                    <div class="flex-shrink-0 text-3xl">💡</div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-lg">${rec.title}</h3>
+                        <p class="text-gray-700 mt-1">${rec.description}</p>
+                    </div>
+                    <div class="flex gap-2 self-start md:self-center flex-shrink-0">
+                        <button onclick="handleRecommendation('${rec.id}', true)" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Approve</button>
+                        <button onclick="handleRecommendation('${rec.id}', false)" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg transition-colors">Reject</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function handleRecommendation(recId, approved) {
+            const rec = AppState.recommendations.find(r => r.id === recId);
+            const card = document.getElementById(`rec-card-${recId}`);
+            
+            if (approved && rec) {
+                addLogEntry(`Manager approved action: ${rec.title}`, 'success');
+                rec.actions.forEach(action => {
+                    const fromQueue = AppState.queues.find(q => q.id === action.from);
+                    const toQueue = AppState.queues.find(q => q.id === action.to);
+                    if (fromQueue && toQueue) {
+                        fromQueue.agents -= action.agents;
+                        toQueue.agents += action.agents;
+                        
+                        document.querySelectorAll(`#queue-card-${fromQueue.id}, #queue-card-${toQueue.id}`).forEach(el => {
+                            el.classList.add('highlight-card');
+                            setTimeout(() => el.classList.remove('highlight-card'), 2000);
+                        });
+                    }
+                });
+            } else {
+                 addLogEntry(`Manager rejected action: ${rec.title}`, 'info');
+            }
+
+            AppState.recommendations = AppState.recommendations.filter(r => r.id !== recId);
+            
+            if (card) {
+                card.classList.add('alert-card-leave');
+                setTimeout(() => renderAll(), 300);
+            } else {
+                renderAll();
+            }
+        }
+
+        function renderEventLog() {
+            const container = document.getElementById('event-log-container');
+            container.innerHTML = AppState.eventLog.map(log => `
+                <div class="log-item flex items-start gap-3 text-sm">
+                    <span class="mt-1">${log.icon}</span>
+                    <div class="flex-grow">
+                        <p class="text-gray-800">${log.message}</p>
+                        <p class="text-xs text-gray-400">${log.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderQueueGrid() {
+            const container = document.getElementById('queue-grid');
+            container.innerHTML = AppState.queues.map(q => {
+                const data = AppState.liveData[q.id];
+                const status = getSLAStatus(data.slaHealth, q.slaTarget);
+                const waitTimeColor = data.avgWaitTime > 10 ? 'text-red-500' : 'text-gray-700';
+                
+                return `
+                <div id="queue-card-${q.id}" class="bg-white p-6 rounded-lg card-shadow fade-in space-y-4">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-semibold">${q.name}</h3>
+                        <span class="px-3 py-1 text-sm font-medium rounded-full bg-${status.color}-100 text-${status.color}-800">${status.text}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="chart-container h-24 w-24 mx-auto">
+                            <canvas id="chart-donut-${q.id}"></canvas>
+                        </div>
+                        <div>
+                           <p class="text-sm text-gray-500">Queue Depth</p>
+                           <p class="text-3xl font-semibold">${data.queueDepth}</p>
+                           <p class="text-sm text-gray-500 mt-2">Avg Wait (min)</p>
+                           <p class="text-xl font-semibold ${waitTimeColor}">${data.avgWaitTime}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Available Agents</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                          <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${ (q.agents / 25) * 100}%"></div>
+                        </div>
+                        <p class="text-right text-sm font-medium">${q.agents} agents</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            AppState.queues.forEach(q => createDonutChart(q));
+        }
+
+        function createDonutChart(queue) {
+            const data = AppState.liveData[queue.id];
+            const ctx = document.getElementById(`chart-donut-${queue.id}`).getContext('2d');
+            
+            if (AppState.charts[`donut-${queue.id}`]) AppState.charts[`donut-${queue.id}`].destroy();
+
+            AppState.charts[`donut-${queue.id}`] = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['SLA Met', 'SLA At Risk'],
+                    datasets: [{
+                        data: [data.slaHealth, 100 - data.slaHealth],
+                        backgroundColor: ['#16a34a', '#e5e7eb'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '70%',
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    animation: { duration: 500 }
+                }
+            });
+        }
+        
+        function renderHistoricalChart(totalHours = 24) {
+            const ctx = document.getElementById('historicalChart').getContext('2d');
+            const isDays = totalHours > 24;
+            const labels = isDays
+                ? Array.from({length: 7}, (_, i) => `Day ${i + 1}`)
+                : Array.from({length: 24}, (_, i) => `${i}:00`);
+
+            const fullHistoricalData = AppState.queues.map(q => AppState.liveData[q.id].historicalVolume)
+                .reduce((acc, vol) => {
+                    vol.forEach((v, i) => acc[i] = (acc[i] || 0) + v);
+                    return acc;
+                }, []);
+            
+            let displayData;
+            if (isDays) {
+                displayData = [];
+                for (let i = 0; i < 7; i++) {
+                    const daySlice = fullHistoricalData.slice(i * 24, (i + 1) * 24);
+                    displayData.push(daySlice.reduce((sum, val) => sum + val, 0) / 24);
+                }
+            } else {
+                displayData = fullHistoricalData.slice(-24);
+            }
+
+            const capacityValue = AppState.queues.reduce((sum, q) => sum + q.capacity, 0);
+            const capacityData = isDays ? Array(7).fill(capacityValue * 24) : Array(24).fill(capacityValue);
+            
+            if (AppState.charts.historical) AppState.charts.historical.destroy();
+
+            AppState.charts.historical = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Total Case Volume', data: displayData, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.3 },
+                        { label: 'Total Agent Capacity', data: capacityData.map(v => isDays ? v/24: v), borderColor: '#4b5563', borderDash: [5, 5], fill: false }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, title: { display: true, text: isDays ? 'Avg Cases/Day' : 'Cases/Hour' } }, x: { title: { display: true, text: 'Time' } } },
+                    plugins: { legend: { position: 'top' } }
+                }
+            });
+        }
+        
+        function renderAll() {
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+            renderKpiSummary();
+            renderRecommendations();
+            renderQueueGrid();
+            renderEventLog();
+            renderHistoricalChart(document.getElementById('timeRange').value);
+        }
+
+        document.getElementById('timeRange').addEventListener('change', (e) => {
+            renderHistoricalChart(e.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            addLogEntry('Watcher Agent Initialized. Monitoring live data streams.', 'info');
+            generateLiveData();
+            renderAll();
+
+            setInterval(() => {
+                generateLiveData();
+                renderAll();
+            }, 5000);
+        });
+    </script>
 </body>
 </html>
